@@ -1,117 +1,733 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vira Ride - Official App Download</title>
+  <title>VIRA Ride - Apps on Official Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: #ffffff; color: #202124; max-width: 600px; margin: 0 auto; padding: 22px 20px; }
-    
-    .header { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
-    .app-icon {
-      width: 76px; height: 76px; border-radius: 18px; flex-shrink: 0;
-      background: linear-gradient(135deg, #01875f, #00b87c);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px rgba(1, 135, 95, 0.25); color: #ffffff;
+    :root {
+      --play-green: #01875f;
+      --play-green-dark: #016d4c;
+      --play-green-bg: #e6f4ea;
+      --vira-dark: #121316;
+      --vira-gold: #facc15;
+      --text-primary: #202124;
+      --text-secondary: #5f6368;
+      --border-color: #e8eaed;
+      --surface-subtle: #f8f9fa;
     }
-    .app-info h1 { font-size: 23px; font-weight: 600; color: #202124; margin-bottom: 3px; }
-    .dev-name { color: #01875f; font-size: 14px; font-weight: 500; }
-    .badge { display: inline-block; font-size: 12px; color: #5f6368; margin-top: 4px; }
 
-    .stats { display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #e8eaed; border-bottom: 1px solid #e8eaed; padding: 12px 0; margin-bottom: 20px; text-align: center; }
-    .stat-item strong { display: block; font-size: 15px; color: #202124; }
-    .stat-item span { font-size: 12px; color: #5f6368; }
-    .divider { width: 1px; height: 28px; background: #e8eaed; }
-
-    .download-btn {
-      display: block; width: 100%; text-align: center; background: #01875f; color: #ffffff;
-      text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px; border-radius: 8px;
-      margin-bottom: 10px; transition: background 0.2s; box-shadow: 0 2px 6px rgba(1, 135, 95, 0.2);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
-    .download-btn:hover { background: #016d4c; }
-    .safe-note { text-align: center; font-size: 12px; color: #5f6368; margin-bottom: 26px; }
 
-    .section-title { font-size: 17px; font-weight: 600; margin-bottom: 10px; color: #202124; }
-    .description { font-size: 14px; line-height: 1.65; color: #5f6368; margin-bottom: 24px; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f3f4;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
 
-    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
-    .feature-card { background: #f8f9fa; padding: 12px; border-radius: 10px; font-size: 13px; color: #3c4043; }
-    .feature-card strong { display: block; color: #202124; margin-bottom: 3px; }
-    
-    .install-guide { background: #f1f8f5; border: 1px solid #d2ece1; border-radius: 10px; padding: 16px; font-size: 13px; color: #3c4043; line-height: 1.65; }
-    .install-guide ol { padding-left: 18px; margin-top: 8px; }
+    /* Top Store Bar */
+    .store-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .store-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+
+    .store-badge {
+      background: var(--play-green-bg);
+      color: var(--play-green);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      min-height: calc(100vh - 53px);
+      padding: 24px 20px 48px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    /* App Hero Header */
+    .app-hero {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .app-icon-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background: var(--vira-dark);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(18, 19, 22, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-meta {
+      flex: 1;
+    }
+
+    .app-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .dev-link {
+      color: var(--play-green);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .sub-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Play Store Metrics Strip */
+    .metrics-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 4px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .metric-box {
+      flex: 1;
+      text-align: center;
+      min-width: 78px;
+    }
+
+    .metric-top {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .metric-bottom {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .metric-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-color);
+    }
+
+    .age-pill {
+      display: inline-block;
+      border: 1.5px solid var(--text-primary);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 0 4px;
+      line-height: 1.3;
+      border-radius: 3px;
+    }
+
+    /* Action Buttons */
+    .cta-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-install {
+      flex: 1;
+      background: var(--play-green);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      height: 44px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 2px 6px rgba(1, 135, 95, 0.22);
+    }
+
+    .btn-install:hover {
+      background: var(--play-green-dark);
+    }
+
+    .btn-install:active {
+      transform: scale(0.99);
+    }
+
+    .btn-share {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--play-green);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-share:hover {
+      background: var(--surface-subtle);
+    }
+
+    .verified-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+    }
+
+    .verified-row svg {
+      color: var(--play-green);
+      flex-shrink: 0;
+    }
+
+    /* Download Toast Banner */
+    .download-banner {
+      display: none;
+      background: var(--play-green-bg);
+      border: 1px solid #b7dfca;
+      color: #0d5238;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .download-banner.active {
+      display: flex;
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Play Store Screenshot Gallery */
+    .screenshots-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 26px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .screenshots-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .screenshots-track::-webkit-scrollbar-thumb {
+      background: #dadce0;
+      border-radius: 99px;
+    }
+
+    .promo-shot {
+      width: 196px;
+      height: 348px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      padding: 16px 14px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .promo-shot:hover {
+      transform: translateY(-2px);
+    }
+
+    .shot-1 { background: linear-gradient(160deg, #121316 0%, #23262f 100%); color: #fff; }
+    .shot-2 { background: linear-gradient(160deg, #016d4c 0%, #01875f 100%); color: #fff; }
+    .shot-3 { background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%); color: #fff; }
+    .shot-4 { background: linear-gradient(160deg, #18181b 0%, #27272a 100%); color: #fff; }
+
+    .shot-caption {
+      text-align: center;
+      z-index: 2;
+    }
+
+    .shot-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--vira-gold);
+      margin-bottom: 4px;
+    }
+
+    .shot-2 .shot-tag { color: #a7f3d0; }
+
+    .shot-caption h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* Mini Phone Mockup inside Screenshot */
+    .phone-frame {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-radius: 16px 16px 0 0;
+      height: 235px;
+      padding: 10px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+      border: 3px solid #333740;
+      border-bottom: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone-notch {
+      width: 44px;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      margin: 0 auto 8px;
+    }
+
+    .mock-map {
+      background: #eef2f6;
+      border-radius: 10px;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mock-route {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mock-card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 2;
+      font-size: 10px;
+    }
+
+    .mock-pill {
+      background: var(--vira-dark);
+      color: var(--vira-gold);
+      font-weight: 700;
+      font-size: 9px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* About Section */
+    .about-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .tag-chip {
+      border: 1px solid var(--border-color);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Data Safety Box */
+    .card-box {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 26px;
+    }
+
+    .safety-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .safety-item svg {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Ratings Overview */
+    .rating-grid {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .rating-big {
+      text-align: center;
+    }
+
+    .rating-big .score {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .rating-big .stars {
+      color: var(--play-green);
+      font-size: 14px;
+      margin: 6px 0 2px;
+      letter-spacing: 1px;
+    }
+
+    .rating-big .count {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .rating-bars {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .bar-bg {
+      flex: 1;
+      height: 8px;
+      background: var(--border-color);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--play-green);
+      border-radius: 99px;
+    }
+
+    /* Install Steps Card */
+    .install-box {
+      background: var(--surface-subtle);
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid var(--border-color);
+    }
+
+    .install-box h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .install-box ol {
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .install-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Lightbox Modal for Screenshots */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 19, 22, 0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      transform: scale(1.18);
+      position: relative;
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      background: #ffffff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
   </style>
 </head>
 <body>
 
-  <!-- অ্যাপের হেডার ও আইকন -->
-  <div class="header">
-    <!-- নিজের logo.png ব্যবহার করতে চাইলে নিচের div বদলে <img class="app-icon" src="logo.png" alt="Vira Ride" /> দিন -->
-    <div class="app-icon">
-      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="5.5" cy="17.5" r="3.5"/>
-        <circle cx="18.5" cy="17.5" r="3.5"/>
-        <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>
+  <!-- Top Store Navigation -->
+  <header class="store-nav">
+    <div class="store-brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M3 2.5L13.8 12L3 21.5V2.5Z" fill="#01875f"/>
+        <path d="M13.8 12L17.5 8.7L21 10.8C21.8 11.3 21.8 12.7 21 13.2L17.5 15.3L13.8 12Z" fill="#facc15"/>
+        <path d="M3 2.5L17.5 8.7L13.8 12L3 2.5Z" fill="#00a876"/>
+        <path d="M3 21.5L13.8 12L17.5 15.3L3 21.5Z" fill="#006647"/>
       </svg>
+      <span>VIRA App Store</span>
     </div>
-    <div class="app-info">
-      <h1>Vira Ride</h1>
-      <div class="dev-name">Sudip Das</div>
-      <div class="badge">Free • Official Android APK</div>
-    </div>
-  </div>
+    <span class="store-badge">Official Release</span>
+  </header>
 
-  <!-- অ্যাপের তথ্য -->
-  <div class="stats">
-    <div class="stat-item">
-      <strong>4.9 ★</strong>
-      <span>রেটিং</span>
-    </div>
-    <div class="divider"></div>
-    <div class="stat-item">
-      <strong>v1.0</strong>
-      <span>ভার্সন</span>
-    </div>
-    <div class="divider"></div>
-    <div class="stat-item">
-      <strong>Android</strong>
-      <span>প্ল্যাটফর্ম</span>
-    </div>
-  </div>
+  <main class="container">
+    <!-- App Header -->
+    <section class="app-hero">
+      <div class="app-icon-wrap">
+        <!-- Uses logo.png if uploaded to repo; falls back to crisp VIRA vector graphic -->
+        <img src="logo.png" alt="VIRA Ride Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <svg style="display:none;" width="72" height="72" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="120" rx="24" fill="#121316"/>
+          <!-- Left Yellow Wing -->
+          <polygon points="34,24 51,24 58,76" fill="#FACC15"/>
+          <polygon points="43,24 51,24 58,76 52,58" fill="#EAB308"/>
+          <!-- Center Road -->
+          <polygon points="51,24 73,24 58,54" fill="#2A2E35"/>
+          <line x1="62" y1="26" x2="59.5" y2="48" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <!-- Right Silver Wing -->
+          <polygon points="73,24 89,24 58,76" fill="#F1F5F9"/>
+          <polygon points="73,24 80,24 58,76" fill="#CBD5E1"/>
+          <!-- Speed Chevrons -->
+          <polygon points="68,60 76,60 81,66 76,72 68,72 73,66" fill="#423B18"/>
+          <polygon points="78,60 86,60 91,66 86,72 78,72 83,66" fill="#FACC15"/>
+          <!-- VIRA Brand Text -->
+          <text x="60" y="99" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-style="italic" font-size="22" letter-spacing="2">VIRA</text>
+        </svg>
+      </div>
 
-  <!-- সরাসরি APK ডাউনলোড বাটন -->
-  <a class="download-btn" href="https://github.com/sudip9933das/Vira-playstore/releases/download/v1.0/vira.ride.apk" download>
-    Install / Download APK
-  </a>
-  <div class="safe-note">✔ Verified Official Release • Direct Fast Download</div>
+      <div class="app-meta">
+        <h1 class="app-title">VIRA Ride</h1>
+        <a href="#about" class="dev-link">
+          VIRA Ride Engineering
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </a>
+        <div class="sub-meta">Maps &amp; Navigation • Ride Booking • Free</div>
+      </div>
+    </section>
 
-  <!-- অ্যাপ সম্পর্কে -->
-  <div class="section-title">অ্যাপ সম্পর্কে</div>
-  <p class="description">
-    <strong>Vira Ride</strong> একটি দ্রুত, সহজ এবং নির্ভরযোগ্য রাইড বুকিং অ্যাপ। মুহূর্তের মধ্যে রাইড বুক করুন এবং ঝামেলাহীন যাতায়াত উপভোগ করুন।
-  </p>
+    <!-- Metrics Strip -->
+    <section class="metrics-strip">
+      <div class="metric-box">
+        <div class="metric-top">4.9 ★</div>
+        <div class="metric-bottom">1.2K reviews</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-box">
+        <div class="metric-top">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          v1.0
+        </div>
+        <div class="metric-bottom">Latest APK</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-box">
+        <div class="metric-top"><span class="age-pill">3+</span></div>
+        <div class="metric-bottom">Rated for 3+</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-box">
+        <div class="metric-top">10K+</div>
+        <div class="metric-bottom">Downloads</div>
+      </div>
+    </section>
 
-  <div class="features">
-    <div class="feature-card">
-      <strong>⚡ দ্রুত বুকিং</strong>
-      কয়েক ট্যাপেই সহজে রাইড রিকোয়েস্ট পাঠান।
+    <!-- Install & Share Buttons -->
+    <div class="cta-group">
+      <a id="installBtn" class="btn-install" href="https://github.com/sudip9933das/Vira-playstore/releases/download/v1.0/vira.ride.apk" download>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Install
+      </a>
+      <button id="shareBtn" class="btn-share" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share
+      </button>
     </div>
-    <div class="feature-card">
-      <strong>🔒 নিরাপদ লগইন</strong>
-      দ্রুত ও সুরক্ষিত অ্যাকাউন্ট ভেরিফিকেশন।
+
+    <div id="downloadBanner" class="download-banner">
+      <span>Downloading <strong>vira.ride.apk</strong>... Open from notifications once complete.</span>
     </div>
-  </div>
 
-  <!-- ইনস্টল করার নির্দেশিকা -->
-  <div class="install-guide">
-    <strong>কীভাবে ফোনে ইনস্টল করবেন?</strong>
-    <ol>
-      <li>উপরের <b>Install / Download APK</b> বাটনে ট্যাপ করুন।</li>
-      <li>ডাউনলোড শেষ হলে নোটিফিকেশন বা ফাইলে ট্যাপ করুন।</li>
-      <li>পারমিশন চাইলে <b>Settings &gt; Allow from this source</b> অন করে <b>Install</b> চাপুন।</li>
-    </ol>
-  </div>
+    <div class="verified-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      <span>Signed &amp; Verified Official Android Package • Fast Direct Server</span>
+    </div>
 
-</body>
-</html>
+    <!-- Play Store Promotional Screenshots Carousel -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Preview &amp; Screenshots</h2>
+      </div>
+
+      <div class="screenshots-track">
+        <!-- Screenshot 1 -->
+        <div class="promo-shot shot-1" onclick="openPreview(this)">
+          <div class="shot-caption">
+            <span class="shot-tag">Fast Pickup</span>
+            <h3>Book Your Ride in Seconds</h3>
+          </div>
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="mock-map">
+              <svg class="mock-route" viewBox="0 0 160 150" fill="none">
+                <path d="M0 30H160M0 85H160M45 0V150M115 0V150" stroke="#cbd5e1" stroke-width="4"/>
+                <path d="M45 110 L45 55 L115 55 L115 28" stroke="#01875f" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="45" cy="110" r="6" fill="#01875f"/>
+                <circle cx="115" cy="28" r="6" fill="#eab308"/>
+              </svg>
+              <div style="height:56px;"></div>
+              <div class="mock-card">
+                <div style="font-weight:700; color:#121316;">VIRA Bike • 2 min</div>
+                <div style="color:#64748b; font-size:9px;">Pickup at your location</div>
+                <div class="mock-pill">Confirm VIRA Ride</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screenshot 2 -->
+        <div class="promo-shot shot-2" onclick="openPreview(this)">
+          <div class="shot-caption">
+            <span class="shot-tag">Live GPS</span>
+            <h3>Real-Time Captain Tracking</h3>
+          </div>
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="mock-map" style="background:#ecfdf5;">
+              <div class="mock-card" style="border-left:3px solid #01875f;">
+                <div style="font-weight:700; color:#01875f;">Arriving in 2 mins</div>
+                <div style="color:#475569; font-size:9px;">Captain verified • Live route</div>
+ 
