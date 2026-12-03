@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download App - Official</title>
+  <title>Vira Ride - Official App Download</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: #ffffff; color: #202124; max-width: 600px; margin: 0 auto; padding: 20px; }
+    body { background: #ffffff; color: #202124; max-width: 600px; margin: 0 auto; padding: 22px 20px; }
     
-    .header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-    .app-icon { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; box-shadow: 0 2px 8px rgba(0,0,0,0.12); background: #f1f3f4; }
-    .app-info h1 { font-size: 22px; font-weight: 600; color: #202124; margin-bottom: 4px; }
+    .header { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .app-icon {
+      width: 76px; height: 76px; border-radius: 18px; flex-shrink: 0;
+      background: linear-gradient(135deg, #01875f, #00b87c);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(1, 135, 95, 0.25); color: #ffffff;
+    }
+    .app-info h1 { font-size: 23px; font-weight: 600; color: #202124; margin-bottom: 3px; }
     .dev-name { color: #01875f; font-size: 14px; font-weight: 500; }
     .badge { display: inline-block; font-size: 12px; color: #5f6368; margin-top: 4px; }
 
@@ -21,33 +26,39 @@
 
     .download-btn {
       display: block; width: 100%; text-align: center; background: #01875f; color: #ffffff;
-      text-decoration: none; font-size: 16px; font-weight: 600; padding: 13px; border-radius: 8px;
-      margin-bottom: 12px; transition: background 0.2s;
+      text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px; border-radius: 8px;
+      margin-bottom: 10px; transition: background 0.2s; box-shadow: 0 2px 6px rgba(1, 135, 95, 0.2);
     }
     .download-btn:hover { background: #016d4c; }
-    .safe-note { text-align: center; font-size: 12px; color: #5f6368; margin-bottom: 24px; }
+    .safe-note { text-align: center; font-size: 12px; color: #5f6368; margin-bottom: 26px; }
 
-    .section-title { font-size: 17px; font-weight: 600; margin-bottom: 12px; color: #202124; }
-    
-    .screenshots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 24px; }
-    .screenshots img { height: 220px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); background: #f1f3f4; }
+    .section-title { font-size: 17px; font-weight: 600; margin-bottom: 10px; color: #202124; }
+    .description { font-size: 14px; line-height: 1.65; color: #5f6368; margin-bottom: 24px; }
 
-    .description { font-size: 14px; line-height: 1.6; color: #5f6368; margin-bottom: 24px; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    .feature-card { background: #f8f9fa; padding: 12px; border-radius: 10px; font-size: 13px; color: #3c4043; }
+    .feature-card strong { display: block; color: #202124; margin-bottom: 3px; }
     
-    .install-guide { background: #f8f9fa; border-radius: 10px; padding: 16px; font-size: 13px; color: #3c4043; line-height: 1.6; }
+    .install-guide { background: #f1f8f5; border: 1px solid #d2ece1; border-radius: 10px; padding: 16px; font-size: 13px; color: #3c4043; line-height: 1.65; }
     .install-guide ol { padding-left: 18px; margin-top: 8px; }
   </style>
 </head>
 <body>
 
-  <!-- অ্যাপের নাম ও লোগো -->
+  <!-- অ্যাপের হেডার ও আইকন -->
   <div class="header">
-    <!-- নিচের src-এ আপনার অ্যাপের লোগোর লিংক দিন -->
-    <img class="app-icon" src="https://via.placeholder.com/150/01875f/ffffff?text=APP" alt="App Icon" />
+    <!-- নিজের logo.png ব্যবহার করতে চাইলে নিচের div বদলে <img class="app-icon" src="logo.png" alt="Vira Ride" /> দিন -->
+    <div class="app-icon">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5.5" cy="17.5" r="3.5"/>
+        <circle cx="18.5" cy="17.5" r="3.5"/>
+        <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>
+      </svg>
+    </div>
     <div class="app-info">
-      <h1>আপনার অ্যাপের নাম</h1>
-      <div class="dev-name">ডেভেলপারের নাম</div>
-      <div class="badge">Free • Official APK</div>
+      <h1>Vira Ride</h1>
+      <div class="dev-name">Sudip Das</div>
+      <div class="badge">Free • Official Android APK</div>
     </div>
   </div>
 
@@ -59,43 +70,46 @@
     </div>
     <div class="divider"></div>
     <div class="stat-item">
-      <strong>15 MB</strong>
-      <span>সাইজ</span>
-    </div>
-    <div class="divider"></div>
-    <div class="stat-item">
       <strong>v1.0</strong>
       <span>ভার্সন</span>
     </div>
+    <div class="divider"></div>
+    <div class="stat-item">
+      <strong>Android</strong>
+      <span>প্ল্যাটফর্ম</span>
+    </div>
   </div>
 
-  <!-- ডাউনলোড বাটন: নিচের href-এ GitHub Releases-এর সরাসরি APK লিংক বসান -->
-  <a class="download-btn" href="আপনার_GITHUB_RELEASE_APK_LINK_এখানে_দিন" download>
+  <!-- সরাসরি APK ডাউনলোড বাটন -->
+  <a class="download-btn" href="https://github.com/sudip9933das/Vira-playstore/releases/download/v1.0/vira.ride.apk" download>
     Install / Download APK
   </a>
-  <div class="safe-note">✔ Verified Safe • Direct Fast Download</div>
+  <div class="safe-note">✔ Verified Official Release • Direct Fast Download</div>
 
-  <!-- স্ক্রিনশট (ইচ্ছা হলে নিজের অ্যাপের স্ক্রিনশট লিংক দিন) -->
-  <div class="section-title">অ্যাপের ঝলক</div>
-  <div class="screenshots">
-    <img src="https://via.placeholder.com/120x220/e8eaed/5f6368?text=Screen+1" alt="Screenshot 1" />
-    <img src="https://via.placeholder.com/120x220/e8eaed/5f6368?text=Screen+2" alt="Screenshot 2" />
-    <img src="https://via.placeholder.com/120x220/e8eaed/5f6368?text=Screen+3" alt="Screenshot 3" />
-  </div>
-
-  <!-- অ্যাপের বিবরণ -->
+  <!-- অ্যাপ সম্পর্কে -->
   <div class="section-title">অ্যাপ সম্পর্কে</div>
   <p class="description">
-    এখানে আপনার অ্যাপটি কী কাজ করে এবং কেন ব্যবহার করা উচিত, তা ২-৩ লাইনে সহজ ভাষায় লিখে দিন।
+    <strong>Vira Ride</strong> একটি দ্রুত, সহজ এবং নির্ভরযোগ্য রাইড বুকিং অ্যাপ। মুহূর্তের মধ্যে রাইড বুক করুন এবং ঝামেলাহীন যাতায়াত উপভোগ করুন।
   </p>
 
-  <!-- ইনস্টল করার নিয়ম -->
+  <div class="features">
+    <div class="feature-card">
+      <strong>⚡ দ্রুত বুকিং</strong>
+      কয়েক ট্যাপেই সহজে রাইড রিকোয়েস্ট পাঠান।
+    </div>
+    <div class="feature-card">
+      <strong>🔒 নিরাপদ লগইন</strong>
+      দ্রুত ও সুরক্ষিত অ্যাকাউন্ট ভেরিফিকেশন।
+    </div>
+  </div>
+
+  <!-- ইনস্টল করার নির্দেশিকা -->
   <div class="install-guide">
-    <strong>কীভাবে ইনস্টল করবেন?</strong>
+    <strong>কীভাবে ফোনে ইনস্টল করবেন?</strong>
     <ol>
-      <li>উপরের <b>Install / Download APK</b> বাটনে ক্লিক করুন।</li>
-      <li>ডাউনলোড শেষ হলে ফাইলটিতে ট্যাপ করুন।</li>
-      <li>ফোনে পারমিশন চাইলে <b>Settings &gt; Allow from this source</b> অন করে <b>Install</b> করুন।</li>
+      <li>উপরের <b>Install / Download APK</b> বাটনে ট্যাপ করুন।</li>
+      <li>ডাউনলোড শেষ হলে নোটিফিকেশন বা ফাইলে ট্যাপ করুন।</li>
+      <li>পারমিশন চাইলে <b>Settings &gt; Allow from this source</b> অন করে <b>Install</b> চাপুন।</li>
     </ol>
   </div>
 
