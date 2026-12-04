@@ -237,7 +237,7 @@
       gap: 6px;
       font-size: 12px;
       color: var(--text-secondary);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .verified-row svg {
@@ -254,11 +254,93 @@
       border-radius: 8px;
       font-size: 13px;
       font-weight: 500;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .download-banner.active {
       display: block;
+    }
+
+    /* Rider Partner Card */
+    .rider-partner-card {
+      background: linear-gradient(135deg, #121316 0%, #1e222b 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 26px;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(18, 19, 22, 0.14);
+    }
+
+    .rider-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .rider-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .rider-pill {
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--vira-gold);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .rider-card-sub {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .rider-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-rider-signup {
+      flex: 1;
+      min-width: 135px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--vira-gold);
+      color: var(--vira-dark);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-rider-apk {
+      flex: 1;
+      min-width: 145px;
+      height: 42px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     /* Section Headings */
@@ -295,7 +377,7 @@
       border-radius: 99px;
     }
 
-    /* Widescreen Promo Video Card (Matches Play Store Trailer Layout) */
+    /* Widescreen Promo Video Card */
     .video-card {
       width: 340px;
       height: 230px;
@@ -880,11 +962,11 @@
       </div>
     </section>
 
-    <!-- Install & Share Buttons -->
+    <!-- Customer App Install & Share Buttons -->
     <div class="cta-group">
       <a id="installBtn" class="btn-install" href="https://github.com/sudip9933das/Vira-playstore/releases/download/v1.0/vira.ride.apk" download>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Install
+        Install Customer App
       </a>
       <button id="shareBtn" class="btn-share" type="button">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -900,6 +982,26 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
       <span>Signed &amp; Verified Official Android Package • Fast Direct Server</span>
     </div>
+
+    <!-- VIRA Rider Partner Section (Sign Up + Rider APK Download) -->
+    <section class="rider-partner-card">
+      <div class="rider-card-top">
+        <div class="rider-card-title">VIRA Rider — Drive &amp; Earn</div>
+        <span class="rider-pill">Rider Partner</span>
+      </div>
+      <p class="rider-card-sub">
+        রাইডার হিসেবে যুক্ত হতে সাইন আপ করুন অথবা সরাসরি রাইডার অ্যাপ (APK) ইনস্টল করুন।
+      </p>
+      <div class="rider-cta-row">
+        <a class="btn-rider-signup" href="https://sudip9933das.github.io/Vira-ride/rider.html">
+          রাইডার সাইন আপ
+        </a>
+        <a id="riderInstallBtn" class="btn-rider-apk" href="https://github.com/sudip9933das/Vira-playstore/releases/download/v1.0/vira.rider.apk" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Install Rider App
+        </a>
+      </div>
+    </section>
 
     <!-- Play Store Media Gallery (Promo Video + 5 Real Screenshots) -->
     <section>
@@ -1041,7 +1143,7 @@
     <section class="install-box">
       <h4>How to install VIRA Ride on Android</h4>
       <ol>
-        <li>Tap the green <strong>Install</strong> button above to download <code>vira.ride.apk</code>.</li>
+        <li>Tap the <strong>Install</strong> button above to download the APK file.</li>
         <li>Open the downloaded file from your browser or notification bar.</li>
         <li>If prompted by Android security, tap <strong>Settings &gt; Allow from this source</strong>, then tap <strong>Install</strong>.</li>
       </ol>
@@ -1091,10 +1193,18 @@
   </div>
 
   <script>
-    // 1. Install Download Banner
+    // 1. Install Download Banner (Customer & Rider APK)
     const installBtn = document.getElementById('installBtn');
+    const riderInstallBtn = document.getElementById('riderInstallBtn');
     const downloadBanner = document.getElementById('downloadBanner');
+
     installBtn.addEventListener('click', () => {
+      downloadBanner.innerHTML = 'Downloading <strong>vira.ride.apk</strong>... Open from your notifications once complete.';
+      downloadBanner.classList.add('active');
+    });
+
+    riderInstallBtn.addEventListener('click', () => {
+      downloadBanner.innerHTML = 'Downloading <strong>vira.rider.apk</strong>... Open from your notifications once complete.';
       downloadBanner.classList.add('active');
     });
 
