@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIRA Ride - Apps on Official Store</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23121316'/%3E%3Cpolygon points='30,22 47,22 56,82' fill='%23FACC15'/%3E%3Cpolygon points='49,22 71,22 56,56' fill='%232A2E35'/%3E%3Cpolygon points='73,22 90,22 56,82' fill='%23F8FAFC'/%3E%3Cpolygon points='75,64 83,64 88,70 83,76 75,76 80,70' fill='%23FACC15'/%3E%3C/svg%3E" />
+  <title>VIRA Ride - Belda's Bike Taxi &amp; Parcel App</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
@@ -65,16 +65,15 @@
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 99px;
-      letter-spacing: 0.2px;
     }
 
     /* Main Container */
     .container {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       background: #ffffff;
       min-height: calc(100vh - 53px);
-      padding: 24px 20px 48px;
+      padding: 24px 20px 56px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
@@ -96,8 +95,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(18, 19, 22, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 6px 16px rgba(18, 19, 22, 0.2);
+    }
+
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .app-meta {
@@ -130,7 +134,7 @@
       margin-top: 4px;
     }
 
-    /* Play Store Metrics Strip */
+    /* Metrics Strip */
     .metrics-strip {
       display: flex;
       align-items: center;
@@ -206,13 +210,9 @@
       background: var(--play-green-dark);
     }
 
-    .btn-install:active {
-      transform: scale(0.99);
-    }
-
     .btn-share {
       height: 44px;
-      padding: 0 16px;
+      padding: 0 18px;
       border-radius: 8px;
       border: 1px solid var(--border-color);
       background: #ffffff;
@@ -237,7 +237,7 @@
       gap: 6px;
       font-size: 12px;
       color: var(--text-secondary);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .verified-row svg {
@@ -245,7 +245,6 @@
       flex-shrink: 0;
     }
 
-    /* Download Toast Banner */
     .download-banner {
       display: none;
       background: var(--play-green-bg);
@@ -255,13 +254,11 @@
       border-radius: 8px;
       font-size: 13px;
       font-weight: 500;
-      margin-bottom: 20px;
-      align-items: center;
-      justify-content: space-between;
+      margin-bottom: 18px;
     }
 
     .download-banner.active {
-      display: flex;
+      display: block;
     }
 
     /* Section Headings */
@@ -279,137 +276,125 @@
       color: var(--text-primary);
     }
 
-    /* Play Store Screenshot Gallery */
-    .screenshots-track {
+    /* Play Store Media Gallery (Video + Screenshots) */
+    .media-track {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       overflow-x: auto;
       padding-bottom: 12px;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
       scroll-snap-type: x mandatory;
     }
 
-    .screenshots-track::-webkit-scrollbar {
+    .media-track::-webkit-scrollbar {
       height: 6px;
     }
 
-    .screenshots-track::-webkit-scrollbar-thumb {
+    .media-track::-webkit-scrollbar-thumb {
       background: #dadce0;
       border-radius: 99px;
     }
 
-    .promo-shot {
-      width: 196px;
-      height: 348px;
+    /* Widescreen Promo Video Card (Matches Play Store Trailer Layout) */
+    .video-card {
+      width: 340px;
+      height: 230px;
       border-radius: 14px;
       flex-shrink: 0;
       scroll-snap-align: start;
-      padding: 16px 14px 0;
+      position: relative;
+      overflow: hidden;
+      background: var(--vira-dark);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+    }
+
+    .video-card img.poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .video-card:hover img.poster-img {
+      transform: scale(1.03);
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(18, 19, 22, 0.82) 0%, rgba(18, 19, 22, 0.25) 60%, rgba(18, 19, 22, 0.1) 100%);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(18, 19, 22, 0.85);
+      border: 2px solid var(--vira-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--vira-gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .video-card:hover .play-circle {
+      transform: scale(1.08);
+      background: var(--vira-gold);
+      color: var(--vira-dark);
+    }
+
+    .video-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
       justify-content: space-between;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .video-pill {
+      background: rgba(0, 0, 0, 0.65);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--vira-gold);
+    }
+
+    /* Vertical App Screenshot Cards */
+    .shot-card {
+      width: 132px;
+      height: 230px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
       overflow: hidden;
-      position: relative;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: var(--vira-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.08);
       cursor: pointer;
       transition: transform 0.2s;
     }
 
-    .promo-shot:hover {
+    .shot-card:hover {
       transform: translateY(-2px);
     }
 
-    .shot-1 { background: linear-gradient(160deg, #121316 0%, #23262f 100%); color: #fff; }
-    .shot-2 { background: linear-gradient(160deg, #016d4c 0%, #01875f 100%); color: #fff; }
-    .shot-3 { background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%); color: #fff; }
-    .shot-4 { background: linear-gradient(160deg, #18181b 0%, #27272a 100%); color: #fff; }
-
-    .shot-caption {
-      text-align: center;
-      z-index: 2;
-    }
-
-    .shot-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--vira-gold);
-      margin-bottom: 4px;
-    }
-
-    .shot-2 .shot-tag { color: #a7f3d0; }
-
-    .shot-caption h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    /* Mini Phone Mockup inside Screenshot */
-    .phone-frame {
-      background: #ffffff;
-      color: var(--text-primary);
-      border-radius: 16px 16px 0 0;
-      height: 235px;
-      padding: 10px;
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
-      border: 3px solid #333740;
-      border-bottom: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .phone-notch {
-      width: 44px;
-      height: 4px;
-      background: #e2e8f0;
-      border-radius: 99px;
-      margin: 0 auto 8px;
-    }
-
-    .mock-map {
-      background: #eef2f6;
-      border-radius: 10px;
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .mock-route {
-      position: absolute;
-      inset: 0;
+    .shot-card img {
       width: 100%;
       height: 100%;
-    }
-
-    .mock-card {
-      background: #ffffff;
-      border-radius: 8px;
-      padding: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-      position: relative;
-      z-index: 2;
-      font-size: 10px;
-    }
-
-    .mock-pill {
-      background: var(--vira-dark);
-      color: var(--vira-gold);
-      font-weight: 700;
-      font-size: 9px;
-      padding: 4px 8px;
-      border-radius: 5px;
-      text-align: center;
-      margin-top: 6px;
+      object-fit: cover;
+      display: block;
     }
 
     /* About Section */
@@ -417,7 +402,29 @@
       font-size: 14px;
       color: var(--text-secondary);
       line-height: 1.65;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .highlight-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .highlight-item strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 13px;
+      margin-bottom: 2px;
     }
 
     .tags-row {
@@ -459,12 +466,12 @@
       margin-top: 2px;
     }
 
-    /* Ratings Overview */
+    /* Ratings Overview & Public Review System */
     .rating-grid {
       display: flex;
       align-items: center;
       gap: 24px;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
 
     .rating-big {
@@ -519,6 +526,124 @@
       height: 100%;
       background: var(--play-green);
       border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* Write a Review Form */
+    .review-form-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .review-form-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: #dadce0;
+      transition: transform 0.1s, color 0.15s;
+    }
+
+    .star-btn.active {
+      color: var(--play-green);
+    }
+
+    .review-input, .review-textarea {
+      width: 100%;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .review-input:focus, .review-textarea:focus {
+      outline: none;
+      border-color: var(--play-green);
+    }
+
+    .btn-submit-review {
+      background: var(--play-green);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-submit-review:hover {
+      background: var(--play-green-dark);
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .review-card {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 14px;
+    }
+
+    .review-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .avatar-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--vira-dark);
+      color: var(--vira-gold);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .review-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .review-stars {
+      color: var(--play-green);
+      letter-spacing: 1px;
+    }
+
+    .review-body {
+      font-size: 13px;
+      color: #3c4043;
+      line-height: 1.55;
     }
 
     /* Install Steps Card */
@@ -546,40 +671,148 @@
       margin-bottom: 4px;
     }
 
-    /* Lightbox Modal for Screenshots */
-    .modal {
+    /* Modals (Lightbox & Share Sheet) */
+    .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(18, 19, 22, 0.85);
+      background: rgba(18, 19, 22, 0.82);
       z-index: 100;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
 
-    .modal.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-content {
-      transform: scale(1.18);
+    .lightbox-box {
+      max-width: 92vw;
+      max-height: 86vh;
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-box img, .lightbox-box video {
+      max-width: 100%;
+      max-height: 84vh;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      background: #000;
     }
 
     .modal-close {
       position: fixed;
-      top: 18px;
-      right: 20px;
+      top: 16px;
+      right: 18px;
       background: #ffffff;
       border: none;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
       cursor: pointer;
       color: var(--text-primary);
+      z-index: 110;
+    }
+
+    /* Share Options Card */
+    .share-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      animation: popUp 0.2s ease;
+    }
+
+    @keyframes popUp {
+      from { transform: translateY(16px) scale(0.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .share-preview-card {
+      background: linear-gradient(135deg, #121316 0%, #23262f 100%);
+      color: #ffffff;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 2px solid var(--vira-gold);
+    }
+
+    .share-preview-card img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .share-body {
+      padding: 18px;
+    }
+
+    .cute-msg-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: #3c4043;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .share-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .share-app-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .share-icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .btn-copy-full {
+      width: 100%;
+      background: var(--play-green);
+      color: #ffffff;
+      border: none;
+      height: 42px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -600,29 +833,17 @@
   </header>
 
   <main class="container">
-    <!-- App Header with Custom VIRA Logo Vector -->
+    <!-- App Hero Header -->
     <section class="app-hero">
       <div class="app-icon-wrap">
-        <svg width="84" height="84" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <img id="appLogoImg" src="logo.png" alt="VIRA Ride Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <svg style="display:none;" width="84" height="84" viewBox="0 0 120 120" fill="none">
           <rect width="120" height="120" rx="20" fill="#121316"/>
-          <!-- Left Gold Wing (3D Faceted) -->
-          <polygon points="33,22 40,22 56,76" fill="#FDE047"/>
-          <polygon points="40,22 47,22 56,76" fill="#EAB308"/>
-          <!-- Center Highway Road -->
-          <polygon points="48,22 72,22 56,55" fill="#FACC15"/>
-          <polygon points="49.5,22 70.5,22 56,52" fill="#2A2E35"/>
-          <!-- Tapered White Road Dashes -->
-          <polygon points="58.6,23.5 61.6,23.5 60.8,30.5 58.2,30.5" fill="#FFFFFF"/>
-          <polygon points="57.9,33.5 60.3,33.5 59.6,40.5 57.5,40.5" fill="#FFFFFF"/>
-          <polygon points="57.2,43.5 59.1,43.5 58.5,49 56.9,49" fill="#FFFFFF"/>
-          <!-- Right Silver Wing (3D Faceted) -->
-          <polygon points="73,22 81,22 56,76" fill="#CBD5E1"/>
-          <polygon points="81,22 89,22 56,76" fill="#F8FAFC"/>
-          <!-- Speed Chevrons -->
-          <polygon points="66,59 73,59 78,65 73,71 66,71 71,65" fill="#423914"/>
+          <polygon points="33,22 47,22 56,76" fill="#FACC15"/>
+          <polygon points="49,22 71,22 56,54" fill="#2A2E35"/>
+          <polygon points="73,22 89,22 56,76" fill="#F8FAFC"/>
           <polygon points="75,59 82,59 87,65 82,71 75,71 80,65" fill="#FACC15"/>
-          <!-- VIRA Brand Wordmark -->
-          <text x="60" y="99" text-anchor="middle" fill="#F1F5F9" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-style="italic" font-size="22" letter-spacing="1.5">VIRA</text>
+          <text x="60" y="99" text-anchor="middle" fill="#F1F5F9" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-style="italic" font-size="22">VIRA</text>
         </svg>
       </div>
 
@@ -632,22 +853,19 @@
           VIRA Ride Engineering
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
         </a>
-        <div class="sub-meta">Maps &amp; Navigation • Ride Booking • Free</div>
+        <div class="sub-meta">Maps &amp; Navigation • Bike Taxi &amp; Parcel • Belda</div>
       </div>
     </section>
 
     <!-- Metrics Strip -->
     <section class="metrics-strip">
       <div class="metric-box">
-        <div class="metric-top">4.9 ★</div>
-        <div class="metric-bottom">1.2K reviews</div>
+        <div class="metric-top"><span id="topRatingScore">4.9</span> ★</div>
+        <div class="metric-bottom"><span id="topReviewCount">1.2K</span> reviews</div>
       </div>
       <div class="metric-divider"></div>
       <div class="metric-box">
-        <div class="metric-top">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          v1.0
-        </div>
+        <div class="metric-top">v1.0</div>
         <div class="metric-bottom">Latest APK</div>
       </div>
       <div class="metric-divider"></div>
@@ -657,8 +875,8 @@
       </div>
       <div class="metric-divider"></div>
       <div class="metric-box">
-        <div class="metric-top">10K+</div>
-        <div class="metric-bottom">Downloads</div>
+        <div class="metric-top">₹20</div>
+        <div class="metric-bottom">Starting fare</div>
       </div>
     </section>
 
@@ -675,7 +893,7 @@
     </div>
 
     <div id="downloadBanner" class="download-banner">
-      <span>Downloading <strong>vira.ride.apk</strong>... Open from notifications once complete.</span>
+      Downloading <strong>vira.ride.apk</strong>... Open from your notifications once complete.
     </div>
 
     <div class="verified-row">
@@ -683,113 +901,42 @@
       <span>Signed &amp; Verified Official Android Package • Fast Direct Server</span>
     </div>
 
-    <!-- Play Store Promotional Screenshots Carousel -->
+    <!-- Play Store Media Gallery (Promo Video + 5 Real Screenshots) -->
     <section>
       <div class="section-header">
         <h2 class="section-title">Preview &amp; Screenshots</h2>
       </div>
 
-      <div class="screenshots-track">
-        <!-- Screenshot 1 -->
-        <div class="promo-shot shot-1" onclick="openPreview(this)">
-          <div class="shot-caption">
-            <span class="shot-tag">Fast Pickup</span>
-            <h3>Book Your Ride in Seconds</h3>
-          </div>
-          <div class="phone-frame">
-            <div class="phone-notch"></div>
-            <div class="mock-map">
-              <svg class="mock-route" viewBox="0 0 160 150" fill="none">
-                <path d="M0 30H160M0 85H160M45 0V150M115 0V150" stroke="#cbd5e1" stroke-width="4"/>
-                <path d="M45 110 L45 55 L115 55 L115 28" stroke="#01875f" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="45" cy="110" r="6" fill="#01875f"/>
-                <circle cx="115" cy="28" r="6" fill="#eab308"/>
-              </svg>
-              <div style="height:56px;"></div>
-              <div class="mock-card">
-                <div style="font-weight:700; color:#121316;">VIRA Bike • 2 min</div>
-                <div style="color:#64748b; font-size:9px;">Pickup at your location</div>
-                <div class="mock-pill">Confirm VIRA Ride</div>
-              </div>
+      <div class="media-track">
+        <!-- 1. Official Promo Video Card -->
+        <div class="video-card" onclick="openVideoModal()">
+          <img class="poster-img" src="banner.png" alt="VIRA Ride Promo Video" />
+          <div class="video-overlay">
+            <div class="play-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </div>
+          </div>
+          <div class="video-badge">
+            <span>Official App Trailer</span>
+            <span class="video-pill">▶ 0:52</span>
           </div>
         </div>
 
-        <!-- Screenshot 2 -->
-        <div class="promo-shot shot-2" onclick="openPreview(this)">
-          <div class="shot-caption">
-            <span class="shot-tag">Live GPS</span>
-            <h3>Real-Time Captain Tracking</h3>
-          </div>
-          <div class="phone-frame">
-            <div class="phone-notch"></div>
-            <div class="mock-map" style="background:#ecfdf5;">
-              <div class="mock-card" style="border-left:3px solid #01875f;">
-                <div style="font-weight:700; color:#01875f;">Arriving in 2 mins</div>
-                <div style="color:#475569; font-size:9px;">Captain verified • Live route</div>
-              </div>
-              <svg width="100%" height="70" viewBox="0 0 160 70" fill="none">
-                <path d="M15 55 Q 80 10 145 35" stroke="#01875f" stroke-width="3.5" stroke-dasharray="5 4"/>
-                <circle cx="145" cy="35" r="7" fill="#121316"/>
-                <circle cx="145" cy="35" r="3" fill="#facc15"/>
-              </svg>
-              <div class="mock-card" style="display:flex; justify-content:space-between; align-items:center;">
-                <div>
-                  <div style="font-weight:700;">Start PIN</div>
-                  <div style="font-size:9px; color:#64748b;">Share at pickup</div>
-                </div>
-                <div style="background:#121316; color:#facc15; font-weight:800; padding:3px 7px; border-radius:4px;">4829</div>
-              </div>
-            </div>
-          </div>
+        <!-- 2. Real Screenshots -->
+        <div class="shot-card" onclick="openImageModal('screen1.png')">
+          <img src="screen1.png" alt="Book a Bike in Seconds" />
         </div>
-
-        <!-- Screenshot 3 -->
-        <div class="promo-shot shot-3" onclick="openPreview(this)">
-          <div class="shot-caption">
-            <span class="shot-tag">Zero Surprises</span>
-            <h3>Transparent &amp; Affordable Fares</h3>
-          </div>
-          <div class="phone-frame">
-            <div class="phone-notch"></div>
-            <div class="mock-map" style="background:#f8fafc;">
-              <div class="mock-card">
-                <div style="font-weight:700; margin-bottom:6px;">Choose Ride Type</div>
-                <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid #f1f5f9;">
-                  <span>🏍️ VIRA Bike</span>
-                  <strong>₹29</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid #f1f5f9;">
-                  <span>🛺 VIRA Auto</span>
-                  <strong>₹55</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between; padding:5px 0;">
-                  <span>🚗 VIRA Cab</span>
-                  <strong>₹110</strong>
-                </div>
-              </div>
-              <div class="mock-pill" style="background:#01875f; color:#fff;">Pay via UPI or Cash</div>
-            </div>
-          </div>
+        <div class="shot-card" onclick="openImageModal('screen2.png')">
+          <img src="screen2.png" alt="Instant Rider Matching" />
         </div>
-
-        <!-- Screenshot 4 -->
-        <div class="promo-shot shot-4" onclick="openPreview(this)">
-          <div class="shot-caption">
-            <span class="shot-tag">24/7 Protection</span>
-            <h3>OTP Verified Safe Journeys</h3>
-          </div>
-          <div class="phone-frame">
-            <div class="phone-notch"></div>
-            <div class="mock-map" style="background:#fefce8;">
-              <div class="mock-card" style="text-align:center; padding:12px 8px;">
-                <div style="width:32px; height:32px; background:#121316; color:#facc15; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:6px;">✓</div>
-                <div style="font-weight:700; color:#121316;">Safety Shield Active</div>
-                <div style="font-size:9px; color:#64748b; margin-top:3px;">Live trip sharing &amp; instant emergency support</div>
-              </div>
-              <div class="mock-pill">Share Live Trip Status</div>
-            </div>
-          </div>
+        <div class="shot-card" onclick="openImageModal('screen3.png')">
+          <img src="screen3.png" alt="Live GPS Tracking & OTP" />
+        </div>
+        <div class="shot-card" onclick="openImageModal('screen4.png')">
+          <img src="screen4.png" alt="Lowest Transparent Fares" />
+        </div>
+        <div class="shot-card" onclick="openImageModal('screen5.png')">
+          <img src="screen5.png" alt="3 Languages & Dark Mode" />
         </div>
       </div>
     </section>
@@ -798,17 +945,36 @@
     <section id="about">
       <div class="section-header">
         <h2 class="section-title">About this app</h2>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </div>
       <p class="about-text">
-        <strong>VIRA Ride</strong> is your everyday mobility partner built for fast, reliable, and affordable local travel. Whether you are commuting to work, heading to the station, or travelling across town, book a verified ride in seconds with live GPS tracking, upfront pricing, and secure OTP start protection.
+        <strong>VIRA Ride</strong> is Belda's own fast, safe, and affordable bike taxi &amp; quick parcel delivery app. Book a verified rider in seconds with live GPS map tracking, secure 4-digit OTP ride start, 24/7 SOS safety support, and transparent pricing starting at just <strong>₹20</strong> (up to 2 km) and <strong>₹8/km</strong> onwards.
       </p>
+
+      <div class="highlights-grid">
+        <div class="highlight-item">
+          <strong>₹20 Starting Fare</strong>
+          Only ₹8/km after 2 km
+        </div>
+        <div class="highlight-item">
+          <strong>OTP &amp; SOS Safety</strong>
+          Verified riders &amp; live GPS
+        </div>
+        <div class="highlight-item">
+          <strong>Quick Parcel</strong>
+          Fast local package delivery
+        </div>
+        <div class="highlight-item">
+          <strong>3 Languages</strong>
+          বাংলা • English • हिन्दी
+        </div>
+      </div>
+
       <div class="tags-row">
-        <span class="tag-chip">Bike Taxi</span>
-        <span class="tag-chip">Fast Commute</span>
+        <span class="tag-chip">Belda Bike Taxi</span>
+        <span class="tag-chip">Parcel Delivery</span>
         <span class="tag-chip">Live GPS</span>
-        <span class="tag-chip">UPI Ready</span>
-        <span class="tag-chip">Verified Captains</span>
+        <span class="tag-chip">Dark Mode</span>
+        <span class="tag-chip">OTP Verified</span>
       </div>
     </section>
 
@@ -822,33 +988,53 @@
       </p>
       <div class="safety-item">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        <div><strong>No data shared with third parties</strong><br/>Your ride and contact details stay protected.</div>
+        <div><strong>No data shared with third parties</strong><br/>Your ride history, location, and phone number remain private.</div>
       </div>
       <div class="safety-item">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <div><strong>Data is encrypted in transit</strong><br/>Secure HTTPS &amp; OTP authentication enabled.</div>
+        <div><strong>Data is encrypted in transit</strong><br/>Protected with HTTPS and OTP start verification.</div>
       </div>
     </section>
 
-    <!-- Ratings and Reviews -->
+    <!-- Ratings and Public Reviews -->
     <section>
       <div class="section-header">
         <h2 class="section-title">Ratings and reviews</h2>
       </div>
+
       <div class="rating-grid">
         <div class="rating-big">
-          <div class="score">4.9</div>
+          <div id="avgScore" class="score">4.9</div>
           <div class="stars">★★★★★</div>
-          <div class="count">1,240 ratings</div>
+          <div id="totalRatingsText" class="count">1,240 ratings</div>
         </div>
         <div class="rating-bars">
-          <div class="bar-row"><span>5</span><div class="bar-bg"><div class="bar-fill" style="width:92%;"></div></div></div>
-          <div class="bar-row"><span>4</span><div class="bar-bg"><div class="bar-fill" style="width:6%;"></div></div></div>
-          <div class="bar-row"><span>3</span><div class="bar-bg"><div class="bar-fill" style="width:1.5%;"></div></div></div>
-          <div class="bar-row"><span>2</span><div class="bar-bg"><div class="bar-fill" style="width:0.5%;"></div></div></div>
-          <div class="bar-row"><span>1</span><div class="bar-bg"><div class="bar-fill" style="width:0%;"></div></div></div>
+          <div class="bar-row"><span>5</span><div class="bar-bg"><div id="bar5" class="bar-fill" style="width:92%;"></div></div></div>
+          <div class="bar-row"><span>4</span><div class="bar-bg"><div id="bar4" class="bar-fill" style="width:6%;"></div></div></div>
+          <div class="bar-row"><span>3</span><div class="bar-bg"><div id="bar3" class="bar-fill" style="width:1.5%;"></div></div></div>
+          <div class="bar-row"><span>2</span><div class="bar-bg"><div id="bar2" class="bar-fill" style="width:0.5%;"></div></div></div>
+          <div class="bar-row"><span>1</span><div class="bar-bg"><div id="bar1" class="bar-fill" style="width:0%;"></div></div></div>
         </div>
       </div>
+
+      <!-- Rate this app form -->
+      <div class="review-form-box">
+        <h3>Rate &amp; review VIRA Ride</h3>
+        <p style="font-size:12px; color:var(--text-secondary);">Share your experience with others</p>
+        <div class="star-picker" id="starPicker">
+          <button type="button" class="star-btn active" data-val="1">★</button>
+          <button type="button" class="star-btn active" data-val="2">★</button>
+          <button type="button" class="star-btn active" data-val="3">★</button>
+          <button type="button" class="star-btn active" data-val="4">★</button>
+          <button type="button" class="star-btn active" data-val="5">★</button>
+        </div>
+        <input id="reviewerName" class="review-input" type="text" placeholder="Your name (e.g., Rahul Maity)" maxlength="40" />
+        <textarea id="reviewComment" class="review-textarea" rows="3" placeholder="Describe your ride experience in Belda..." maxlength="300"></textarea>
+        <button id="submitReviewBtn" class="btn-submit-review" type="button">Post Review</button>
+      </div>
+
+      <!-- Public Reviews Feed -->
+      <div id="reviewsList" class="reviews-list"></div>
     </section>
 
     <!-- Quick Install Guide -->
@@ -856,53 +1042,197 @@
       <h4>How to install VIRA Ride on Android</h4>
       <ol>
         <li>Tap the green <strong>Install</strong> button above to download <code>vira.ride.apk</code>.</li>
-        <li>Open the downloaded file from your browser or notification panel.</li>
+        <li>Open the downloaded file from your browser or notification bar.</li>
         <li>If prompted by Android security, tap <strong>Settings &gt; Allow from this source</strong>, then tap <strong>Install</strong>.</li>
       </ol>
     </section>
   </main>
 
-  <!-- Screenshot Zoom Modal -->
-  <div id="previewModal" class="modal" onclick="closePreview()">
-    <button class="modal-close" type="button" onclick="closePreview()">×</button>
-    <div id="modalBody" class="modal-content" onclick="event.stopPropagation()"></div>
+  <!-- Media Lightbox Modal (Video & Screenshots) -->
+  <div id="mediaModal" class="modal-backdrop" onclick="closeMediaModal()">
+    <button class="modal-close" type="button" onclick="closeMediaModal()">×</button>
+    <div id="mediaModalBody" class="lightbox-box" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- Rich Share Options Sheet -->
+  <div id="shareModal" class="modal-backdrop" onclick="closeShareModal()">
+    <div class="share-sheet" onclick="event.stopPropagation()">
+      <div class="share-preview-card">
+        <img src="logo.png" alt="VIRA Ride" />
+        <div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:17px;">VIRA Ride</div>
+          <div style="font-size:12px; color:#facc15;">Belda's Bike Taxi &amp; Parcel App</div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">Official Android APK • Free</div>
+        </div>
+      </div>
+      <div class="share-body">
+        <div id="cuteShareText" class="cute-msg-box"></div>
+        <div class="share-actions-grid">
+          <a id="waShare" class="share-app-btn" target="_blank" rel="noopener">
+            <div class="share-icon-circle" style="background:#25D366;">WA</div>
+            <span>WhatsApp</span>
+          </a>
+          <a id="tgShare" class="share-app-btn" target="_blank" rel="noopener">
+            <div class="share-icon-circle" style="background:#229ED9;">TG</div>
+            <span>Telegram</span>
+          </a>
+          <a id="fbShare" class="share-app-btn" target="_blank" rel="noopener">
+            <div class="share-icon-circle" style="background:#1877F2;">FB</div>
+            <span>Facebook</span>
+          </a>
+          <button id="nativeMoreShare" class="share-app-btn" type="button">
+            <div class="share-icon-circle" style="background:#121316; color:#facc15;">•••</div>
+            <span>More</span>
+          </button>
+        </div>
+        <button id="copyShareBtn" class="btn-copy-full" type="button">Copy Cute Message &amp; Link</button>
+      </div>
+    </div>
   </div>
 
   <script>
+    // 1. Install Download Banner
     const installBtn = document.getElementById('installBtn');
     const downloadBanner = document.getElementById('downloadBanner');
-    const shareBtn = document.getElementById('shareBtn');
-
     installBtn.addEventListener('click', () => {
       downloadBanner.classList.add('active');
     });
 
-    shareBtn.addEventListener('click', async () => {
-      const shareData = {
-        title: 'VIRA Ride - Official App',
-        text: 'Download VIRA Ride Android App directly:',
-        url: window.location.href
-      };
+    // 2. Media Lightbox (Video + Fullscreen Screenshots)
+    const mediaModal = document.getElementById('mediaModal');
+    const mediaModalBody = document.getElementById('mediaModalBody');
+
+    function openVideoModal() {
+      mediaModalBody.innerHTML = `
+        <video id="promoPlayer" src="promo.mp4" poster="banner.png" controls autoplay playsinline></video>
+      `;
+      mediaModal.classList.add('open');
+    }
+
+    function openImageModal(src) {
+      mediaModalBody.innerHTML = `<img src="${src}" alt="App Screenshot" />`;
+      mediaModal.classList.add('open');
+    }
+
+    function closeMediaModal() {
+      const player = document.getElementById('promoPlayer');
+      if (player) {
+        player.pause();
+        player.src = '';
+      }
+      mediaModalBody.innerHTML = '';
+      mediaModal.classList.remove('open');
+    }
+
+    // 3. Rich Share Modal with App Icon & Cute Message
+    const shareBtn = document.getElementById('shareBtn');
+    const shareModal = document.getElementById('shareModal');
+    const cuteShareText = document.getElementById('cuteShareText');
+    const copyShareBtn = document.getElementById('copyShareBtn');
+    const pageUrl = window.location.href;
+    const cuteMessage = `🛵💨 Need a quick ride or parcel delivery in Belda? Try VIRA Ride! Rides start at just ₹20 (₹8/km) with live GPS & OTP safety. Download the official app here:\n${pageUrl}`;
+
+    shareBtn.addEventListener('click', () => {
+      cuteShareText.textContent = cuteMessage;
+      const encoded = encodeURIComponent(cuteMessage);
+      const encodedUrl = encodeURIComponent(pageUrl);
+      document.getElementById('waShare').href = `https://api.whatsapp.com/send?text=${encoded}`;
+      document.getElementById('tgShare').href = `https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent("🛵💨 Need a quick ride or parcel delivery in Belda? Try VIRA Ride! Starts at just ₹20.")}`;
+      document.getElementById('fbShare').href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+      shareModal.classList.add('open');
+    });
+
+    function closeShareModal() {
+      shareModal.classList.remove('open');
+    }
+
+    copyShareBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(cuteMessage);
+      copyShareBtn.textContent = '✓ Copied Message & Link!';
+      setTimeout(() => { copyShareBtn.textContent = 'Copy Cute Message & Link'; }, 2000);
+    });
+
+    document.getElementById('nativeMoreShare').addEventListener('click', async () => {
       if (navigator.share) {
-        try { await navigator.share(shareData); } catch (e) {}
+        try {
+          const sharePayload = {
+            title: 'VIRA Ride - Official App',
+            text: "🛵💨 Need a quick ride or parcel delivery in Belda? Try VIRA Ride! Starts at just ₹20.",
+            url: pageUrl
+          };
+          try {
+            const resp = await fetch('logo.png');
+            const blob = await resp.blob();
+            const file = new File([blob], 'vira-logo.png', { type: blob.type });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              sharePayload.files = [file];
+            }
+          } catch (e) {}
+          await navigator.share(sharePayload);
+        } catch (e) {}
       } else {
-        navigator.clipboard.writeText(window.location.href);
-        const original = shareBtn.innerHTML;
-        shareBtn.textContent = 'Link Copied!';
-        setTimeout(() => { shareBtn.innerHTML = original; }, 2000);
+        copyShareBtn.click();
       }
     });
 
-    function openPreview(el) {
-      const modal = document.getElementById('previewModal');
-      const modalBody = document.getElementById('modalBody');
-      modalBody.innerHTML = el.outerHTML;
-      modal.classList.add('open');
+    // 4. Interactive Public Reviews System
+    let selectedStars = 5;
+    const starBtns = document.querySelectorAll('.star-btn');
+    starBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedStars = parseInt(btn.dataset.val, 10);
+        starBtns.forEach(b => {
+          b.classList.toggle('active', parseInt(b.dataset.val, 10) <= selectedStars);
+        });
+      });
+    });
+
+    const defaultReviews = [
+      { name: 'Arindam Jana', stars: 5, date: '2 days ago', text: 'Super helpful app for Belda station and college commutes! Fare starts at ₹20 and rider arrived in 3 minutes.' },
+      { name: 'Priyanka Das', stars: 5, date: '5 days ago', text: 'Love the Bengali language option and OTP start feature. Feels very safe and reliable.' },
+      { name: 'Subhajit Mondal', stars: 5, date: '1 week ago', text: 'Used the parcel option to send documents near Belda Market. Very fast and transparent ₹8/km rate.' }
+    ];
+
+    function loadReviews() {
+      const saved = JSON.parse(localStorage.getItem('vira_reviews') || '[]');
+      const all = [...saved, ...defaultReviews];
+      const listEl = document.getElementById('reviewsList');
+      listEl.innerHTML = all.map(r => `
+        <div class="review-card">
+          <div class="review-user">
+            <div class="avatar-circle">${r.name.charAt(0).toUpperCase()}</div>
+            <strong style="font-size:13px;">${r.name}</strong>
+          </div>
+          <div class="review-meta-line">
+            <span class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+            <span>${r.date}</span>
+          </div>
+          <p class="review-body">${r.text}</p>
+        </div>
+      `).join('');
+
+      const totalCount = 1240 + saved.length;
+      document.getElementById('totalRatingsText').textContent = `${totalCount.toLocaleString()} ratings`;
     }
 
-    function closePreview() {
-      document.getElementById('previewModal').classList.remove('open');
-    }
+    document.getElementById('submitReviewBtn').addEventListener('click', () => {
+      const nameInput = document.getElementById('reviewerName');
+      const commentInput = document.getElementById('reviewComment');
+      const name = nameInput.value.trim();
+      const text = commentInput.value.trim();
+      if (!name || !text) {
+        alert('Please enter both your name and review.');
+        return;
+      }
+      const saved = JSON.parse(localStorage.getItem('vira_reviews') || '[]');
+      saved.unshift({ name, stars: selectedStars, date: 'Just now', text });
+      localStorage.setItem('vira_reviews', JSON.stringify(saved));
+      nameInput.value = '';
+      commentInput.value = '';
+      loadReviews();
+    });
+
+    loadReviews();
   </script>
 </body>
 </html>
